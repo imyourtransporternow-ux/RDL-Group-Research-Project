@@ -1,0 +1,836 @@
+@font-face {
+    font-family: 'TaylorGothic';
+    src: local('TaylorGothic'),
+        url('./fonts/TaylorGothic-Regular.woff2') format('woff2'),
+        url('./fonts/TaylorGothic-Regular.woff') format('woff'),
+        url('./fonts/TaylorGothic-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+     position: relative;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: 'TaylorGothic', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+}
+body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('../img/PCUBuilding.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.45; /* Adjust this value */
+            z-index: -1;
+            pointer-events: none;
+        }
+/* Container Classes */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.pculogo {
+    width: 50px;
+    height: auto;
+    margin-right: 10px;
+}
+
+.container-fluid {
+    width: 100%;
+    padding: 0 20px;
+}
+
+/* Header and Navigation - FIXED */
+.header {
+    background-color: #012763;
+
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 10px 0;
+}
+
+/* IMPORTANT: Both container classes need flex display */
+.header .container,
+.header .container-fluid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 70px;
+    /* Ensure consistent height */
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    color: white;
+    font-size: 1.8rem;
+
+    text-decoration: none;
+    padding: 10px 0;
+}
+
+.logo i {
+    margin-right: 12px;
+    font-size: 2.2rem;
+    color: #3498db;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover i {
+    transform: rotate(15deg);
+}
+
+.logo span {
+    color: #fff !important;
+    font-family: 'TaylorGothic', Arial, sans-serif;
+    -webkit-background-clip: text;
+
+    background-clip: text;
+}
+
+/* Horizontal Navigation Menu */
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 5px;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-menu li {
+    position: relative;
+}
+
+.nav-link {
+    color: #ecf0f1;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: block;
+    position: relative;
+    overflow: hidden;
+    font-size: 1rem;
+}
+
+/* Hover Effect */
+.nav-link:hover {
+    background: rgba(52, 152, 219, 0.2);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+/* Active State */
+.nav-link.active {
+    background: linear-gradient(135deg, #757dec 0%, #4b359b 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+    transform: translateY(-2px);
+}
+
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 3px;
+    background: white;
+    border-radius: 2px;
+}
+
+/* Hamburger Menu */
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.hamburger:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    z-index: 1;
+}
+
+/* ... rest of your CSS remains the same ... */
+/* Reset and Base Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header and Navigation - FIXED */
+
+.logo i {
+    margin-right: 12px;
+    font-size: 2.2rem;
+    color: #3498db;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover i {
+    transform: rotate(15deg);
+}
+
+
+/* Horizontal Navigation Menu */
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 5px;
+    align-items: center;
+}
+
+.nav-menu li {
+    position: relative;
+}
+
+.nav-link {
+    color: #ecf0f1;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: block;
+    position: relative;
+    overflow: hidden;
+    font-size: 1rem;
+}
+
+/* Hover Effect */
+.nav-link:hover {
+    background: rgba(52, 152, 219, 0.2);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+
+/* Main Content */
+
+
+.page-content {
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    color: #2c3e50;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    font-size: 2.5rem;
+    border-bottom: 3px solid #3498db;
+    padding-bottom: 15px;
+}
+
+h1 i {
+    margin-right: 20px;
+    color: #3498db;
+    font-size: 2.2rem;
+}
+
+.content-card {
+    background: white;
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    margin-top: 20px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.content-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* Features Grid */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin: 40px 0;
+}
+
+.feature {
+    text-align: center;
+    padding: 30px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.feature:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+}
+
+.feature i {
+    font-size: 3rem;
+    color: #3498db;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+}
+
+.feature:hover i {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.feature h3 {
+    color: #2c3e50;
+    margin: 15px 0;
+    font-size: 1.4rem;
+}
+
+.feature p {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Footer */
+.footer {
+    background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
+    color: white;
+    padding: 25px 0;
+    text-align: center;
+    margin-top: auto;
+    border-top: 3px solid #3498db;
+}
+
+.footer p {
+    opacity: 0.9;
+    font-size: 1rem;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 10px;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(52, 152, 219, 0.4);
+    background: linear-gradient(135deg, #2980b9 0%, #3498db 100%);
+}
+
+.btn i {
+    font-size: 1.1rem;
+}
+
+/* Loading and Error States */
+.loading,
+.error {
+    text-align: center;
+    padding: 60px;
+    color: #666;
+}
+
+.loading i,
+.error i {
+    font-size: 3.5rem;
+    margin-bottom: 25px;
+}
+
+.loading i {
+    color: #3498db;
+    animation: spin 1.5s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.error i {
+    color: #e74c3c;
+}
+
+.error h2 {
+    color: #e74c3c;
+    margin: 20px 0;
+    font-size: 2rem;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .header .container {
+        padding: 0 15px;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    .logo i {
+        font-size: 1.8rem;
+    }
+
+    .nav-menu {
+        display: none;
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: rgba(44, 62, 80, 0.98);
+        backdrop-filter: blur(10px);
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        border-radius: 0 0 15px 15px;
+        gap: 10px;
+        z-index: 999;
+    }
+
+    .nav-menu.show {
+        display: flex;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .nav-menu li {
+        width: 100%;
+        margin: 5px 0;
+    }
+
+    .nav-link {
+        padding: 18px;
+        text-align: center;
+        border-radius: 8px;
+        font-size: 1.1rem;
+    }
+
+    .content-card {
+        padding: 25px;
+        margin: 10px;
+    }
+
+    h1 {
+        font-size: 2rem;
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    h1 i {
+        margin-right: 0;
+        font-size: 2rem;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 10px;
+    }
+
+    .content-card {
+        padding: 20px;
+    }
+
+    .btn {
+        width: 100%;
+        margin: 10px 0;
+    }
+}
+
+.Github {
+    margin-left: 20px;
+    height: 30px;
+    /* Fixed height */
+    width: 30px;
+    /* Fixed width - square */
+    border-radius: 50%;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    opacity: 0.8;
+    object-fit: contain;
+    display: block;
+    /* Change from inline to block */
+}
+
+.Github:hover {
+    transform: scale(1.1);
+    opacity: 1;
+
+}
+
+
+
+
+
+
+
+
+.parent-container {
+    padding: 30px;    
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    height: 800px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.row-container {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    /* Allows proper flexbox behavior with overflow */
+    padding: 20px;
+    gap: 20px;
+}
+
+ .left-column {
+        flex: 0 0 80%;
+        background-color: #e8f4f8;
+        background-image: url('/img/Map.png');
+        background-size: 100% 100%;        
+        background-repeat: no-repeat;
+        border-radius: 10px;
+        
+        overflow: auto;
+        border: 2px dashed #3498db;
+        position: relative;
+        min-height: 400px; /* Ensure minimum height */
+        transition: background-image 0.5s ease; /* Smooth transition */
+    }
+
+.right-column {
+    flex: 0 0 20%;
+    background-color: #f8f5e6;
+    border-radius: 10px;
+    padding: 25px;
+    overflow: auto;
+    border: 2px dashed #f39c12;
+    position: relative;
+    border-radius: 10px;
+}
+.additional-info h4{
+    margin: 20px 0px 20px;
+    color:green;
+}
+.bottom-section {
+    background-color: #2c3e50;
+    color: white;
+    min-height: 60px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    border-radius: 10px;
+}
+
+.section-label {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #555;
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+
+.left-column .section-label {
+    background-color: #d6eaf8;
+    color: #2c3e50;
+}
+
+.right-column .section-label {
+    background-color: #fcf3cf;
+    color: #2c3e50;
+}
+
+.bottom-section .section-label {
+    position: relative;
+    top: 0;
+    left: 0;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+}
+
+.content-placeholder {
+    margin-top: 30px;
+    line-height: 1.6;
+    color: #555;
+}
+
+h2 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.bottom-content {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    background-color: #3498db;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+button:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+}
+
+.info-text {
+    margin:0px 20px;
+    font-size: 14px;
+    opacity: 0.9;
+    width: 50%;
+}
+.bottom-section input{
+    padding: 10px 20px;
+    border-radius: 10px;
+    width: 100%;
+}
+
+.left-column img{
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+.description{
+    margin:20px 0px;
+
+}
+.description-text{
+    margin:20px 0px;
+    font-size: 11px;
+}
+
+/* Add any additional styles below */
+
+
+
+
+
+.AboutUs-Text {
+    margin: 0 auto;
+    padding-top: 30vh; /* ~10% down from the top */
+    max-width: 900px;  /* optional: constrain width */
+    text-align: center;
+    line-height: 1.6;
+    color: #333;
+    font-family: Arial, sans-serif;
+}
+
+.AboutUs-Text h1,
+.AboutUs-Text p {
+    margin: 0 0 1rem 0;
+    position: static; /* remove fixed positioning so content flows normally */
+    font-family: inherit;
+}
+
+
+@keyframes appear {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    } 
+}
+
+.Features {
+    animation: appear linear;
+    animation-timeline: view();
+    animation-range: entry 0 cover 20%;
+    padding-top: 80vh;
+    box-sizing: border-box;
+    padding-right: 0%; /* creates gap from the right edge */
+    position: absolute;
+    top: 100vh;              /* keep the vertical offset you had */
+    right: 0;               /* hug the right side */
+    height: 60vh;
+    width: 100%;             /* adjust width as needed (e.g. 30% or 400px) */
+    background-color: #012763;
+    box-sizing: border-box;
+    padding: 2rem 3%;      /* keep internal right insetfor content */
+    margin-right: 0;        /* remove invalid/empty margin value */
+}
+
+.Features h1,
+.Features p {
+    color: rgb(230, 230, 230);
+    margin: 0 0 1rem 0;
+    font-family: Arial, sans-serif;
+    display: block;
+    width: 100%;
+    text-align: right;   /* align content to the right */
+    margin-left: auto;   /* ensures block occupies available space to the left */
+    position: relative;
+    top: var(--feature-text-offset, 4rem);
+}
+
+.HowToUse{
+    animation: appear linear;
+    animation-timeline: view();
+    animation-range: entry cover 20%;
+    padding-top: 80vh;
+    box-sizing: border-box;
+    padding-right: 0%; /* creates gap from the right edge */
+    position: absolute;
+    top: 159vh;              /* keep the vertical offset you had */
+    left: 0;               /* hug the right side */
+    height: 50vh;
+    width: 100%;             /* adjust width as needed (e.g. 30% or 400px) */
+    background-color: white;
+    box-sizing: border-box;
+    padding: 2rem 3%;      /* keep internal right insetfor content */
+    margin-left: 0;        /* remove invalid/empty margin value */
+}
+
+.HowToUse h1,
+.HowToUse p {
+    color: black;
+    margin: 0 0 1rem 0;
+    font-family: Arial, sans-serif;
+    display: block;
+    width: 100%;
+    text-align: left;   /* align content to the left */
+    margin-left: auto;   /* ensures block occupies available space to the left */
+    position: relative;
+    top: var(--feature-text-offset, 4rem);
+}
+
+
+
+
+.HowToUse img{
+    position: absolute;
+    right: 5vh;
+    width: 50%;
+    top: 50%;
+    height: 100%;
+    transform: translateY(-50%);
+}
+
+.AboutUs-Text{
+    font-size: 20px;
+}
+
+

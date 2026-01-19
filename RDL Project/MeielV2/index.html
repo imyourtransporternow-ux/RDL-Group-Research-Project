@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Page Example</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar (Only Once!) -->
+    <header class="header">
+        <div class="container-fluid">
+            <div class="logo">
+                <img src="/img/PCUlogo.png" class="pculogo">
+                <span class="schoolname">Philippine Christian University</span>
+            </div>
+            <nav class="navbar">
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#about" class="nav-link" data-page="about">About</a></li>
+                    <li><a href="#map" class="nav-link" data-page="map">Map</a></li>
+                    <li><a href="#contact" class="nav-link" data-page="contact">Contact</a></li>
+                    <li><a href="https://github.com/imyourtransporternow-ux" target="_blank"><img src="/img/Github.png" width="2%" class="Github"></a></li>
+                </ul>
+            </nav>
+            <button class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Dynamic Content Area -->
+    <main class="main-content" id="content-container">
+        <!-- Content loads here dynamically -->
+        <div class="loading">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading content...</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    
+
+    <script src="script/app.js"></script>
+    <script src="map-data.js"></script>
+    <script >
+        
+        $(document).ready(function() {
+        console.log("Document ready - script loaded");
+        
+        // Test if jQuery is working
+        console.log("jQuery version:", $.fn.jquery);
+        
+        // Test if input is detected
+        $('#map-search').on('focus', function() {
+            console.log("Input field focused");
+        });
+        
+        // Map data
+        mapData = window.mapData || [];
+        
+        // Test if input is detected
+        $(document).on('focus', '#map-search', function() {
+            console.log("Input field focused");
+        });
+        function nl2br(str) {
+            if (!str) return '';
+            return str.replace(/\n/g, '<br>');
+        }
+        
+        // Function to generate dynamic suggestions from mapData
+        function generateSuggestions(searchTerm = '') {
+            let suggestions = [];
+            
+            // Show all unique keywords as suggestions
+            const uniqueKeywords = new Set();
+            mapData.forEach(([keyword]) => {
+                // Only show suggestions that match the search term (if any)
+                if (!searchTerm || 
+                    keyword.toLowerCase().includes(searchTerm.toLowerCase()) || 
+                    searchTerm.toLowerCase().includes(keyword.toLowerCase())) {
+                    uniqueKeywords.add(keyword);
+                }
+            });
+            
+            // Convert to array and limit to 6 suggestions
+            suggestions = Array.from(uniqueKeywords).slice(0, 6);
+            
+            // If no matches, show popular ones
+            if (suggestions.length === 0) {
+                suggestions = ['407', 'faculty', 'jpia', 'storage', 'campus', 'cr'].slice(0, 6);
+            }
+            
+            return suggestions;
+        }
+        
+        // Function to get location info dynamically
+        function getLocationInfo(keyword) {
+            // Default values
+            const info = {
+                type: 'General Area',
+                building: 'Main Building',
+                floor: 'Ground Floor',
+                access: 'General Access',
+                capacity: 'Varies',
+                hasSchedule: false
+            };
+            
+            // Check if has schedule
+            const matchedEntry = mapData.find(([k]) => k === keyword);
+            if (matchedEntry) {
+                const [, , description] = matchedEntry;
+                info.hasSchedule = description.toLowerCase().includes('schedule') || 
+                                  /(\d{1,2}:\d{2}\s*(AM|PM))/i.test(description);
+            }
+            
+            // Dynamic determination based on keyword patterns
+            if (/^\d+$/.test(keyword)) {
+                info.type = 'Classroom';
+                info.building = 'Academic Building';
+                info.floor = `${keyword.charAt(0)}th Floor`; // First digit + "th"
+                info.access = 'Students & Faculty';
+                info.capacity = '30 students';
+            } else if (keyword.includes('faculty')) {
+                info.type = 'Faculty Area';
+                info.access = 'Staff Only';
+                info.capacity = '20 staff';
+            } else if (keyword.includes('storage')) {
+                info.type = 'Storage Area';
+                info.access = 'Staff Only';
+                info.capacity = 'Storage Area';
+            } else if (keyword.includes('comfort') || keyword.includes('cr')) {
+                info.type = 'Restroom';
+                info.access = 'Public';
+                info.capacity = 'Multiple users';
+            } else if (keyword.includes('jpia')) {
+                info.type = 'Office';
+                info.building = 'Student Center';
+                info.access = 'JPIA Members';
+                info.capacity = '15 members';
+            } else if (keyword.includes('campus') || keyword.includes('overview') || keyword.includes('main')) {
+                info.type = 'Map';
+                info.access = 'Public Viewing';
+                info.capacity = 'N/A';
+            }
+            
+            return info;
+        }
+        
+        // Event delegation for dynamically added elements
+        $(document).on('input', '#map-search', function() {
+            console.log("Search input detected:", $(this).val());
+            
+            const searchTerm = $(this).val().toLowerCase().trim();
+            const $dynamicMap = $('#dynamic-map');
+            const $detailsContainer = $('#details-container');
+            
+            // If containers don't exist yet, return
+            if (!$dynamicMap.length || !$detailsContainer.length) {
+                console.log("Map containers not ready yet");
+                return;
+            }
+            
+            if (!searchTerm) {
+                // Reset to default
+                $dynamicMap.css('background-image', "url('/img/Map.png')");
+                const suggestions = generateSuggestions();
+                const suggestionsHTML = suggestions.map(sugg => 
+                    `<li><span class="tag">${sugg}</span></li>`
+                ).join('');
+                
+                $detailsContainer.html(`
+                    <div class="default-message">
+                        <i class="fas fa-search"></i>
+                        <h3>Search for a Location</h3>
+                        <p>Type a location name in the search box to see detailed information here.</p>
+                        <div class="suggestions">
+                            <h4>Available Locations:</h4>
+                            <ul>${suggestionsHTML}</ul>
+                        </div>
+                    </div>
+                `);
+                console.log("Reset to default map");
+                return;
+            }
+            
+            // Find matching data
+            let matchedData = null;
+            
+            for (let i = 0; i < mapData.length; i++) {
+                const [keyword, file, description] = mapData[i];
+                
+                // Check for exact match OR partial match
+                if (searchTerm === keyword.toLowerCase() || 
+                    keyword.toLowerCase().includes(searchTerm) ||
+                    searchTerm.includes(keyword.toLowerCase())) {
+                    
+                    matchedData = { keyword, file, description };
+                    console.log("Match found:", keyword);
+                    break;
+                }
+            }
+            
+            // Update display based on match
+            if (matchedData) {
+                const { keyword, file, description } = matchedData;
+                
+                // Change background image
+                $dynamicMap.css('background-image', `url('${file}')`);
+                
+                // Get dynamic location info
+                const locationInfo = getLocationInfo(keyword);
+                
+                // Update details container
+                $detailsContainer.html(`
+                    <div class="details-content ${locationInfo.hasSchedule ? 'has-schedule' : ''}">
+                        <h3>${keyword.toUpperCase()}</h3>
+                        <div class="location-type-badge">${locationInfo.type}</div>
+                        
+                        <div class="description">
+                            <h4>${locationInfo.hasSchedule ? 'Details & Schedule' : 'Description'}</h4>
+                            <div class="description-text">${nl2br(description)}</div>
+                        </div>
+                        
+                        <div class="additional-info">
+                            <h4>Location Information</h4>
+                            <ul>
+                                <li><strong>Type:</strong> ${locationInfo.type}</li>
+                                <li><strong>Building:</strong> ${locationInfo.building}</li>
+                                <li><strong>Floor:</strong> ${locationInfo.floor}</li>
+                                <li><strong>Access:</strong> ${locationInfo.access}</li>
+                                <li><strong>Capacity:</strong> ${locationInfo.capacity}</li>
+                                <li><strong>Last Updated:</strong> ${new Date().toLocaleDateString()}</li>
+                            </ul>
+                        </div>
+                    </div>
+                `);
+                
+                console.log("Setting background to:", file);
+            } else {
+                // No match found - show suggestions based on search term
+                $dynamicMap.css('background-image', "url('/img/Map.png')");
+                const suggestions = generateSuggestions(searchTerm);
+                const suggestionsHTML = suggestions.map(sugg => 
+                    `<li><span class="tag clickable-suggestion" data-keyword="${sugg}">${sugg}</span></li>`
+                ).join('');
+                
+                $detailsContainer.html(`
+                    <div class="no-results">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h3>No Exact Match Found</h3>
+                        <p>No exact match for "<strong>${searchTerm}</strong>". Did you mean:</p>
+                        <ul class="suggestions-list">${suggestionsHTML}</ul>
+                        <p class="hint">Click on any suggestion to search for it</p>
+                    </div>
+                `);
+                
+                console.log("No match found for:", searchTerm);
+            }
+        });
+        
+        // Handle click on suggestions
+        $(document).on('click', '.clickable-suggestion', function() {
+            const keyword = $(this).data('keyword');
+            $('#map-search').val(keyword).trigger('input');
+        });
+        
+        // Initialize search on page load
+        setTimeout(function() {
+            if ($('#map-search').length && !$('#map-search').val()) {
+                $('#map-search').val('campus').trigger('input');
+            }
+        }, 100);
+        
+        console.log("Script initialization complete");
+    });
+    </script>
+</body>
+</html>
